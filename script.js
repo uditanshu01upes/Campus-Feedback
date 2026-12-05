@@ -1,46 +1,29 @@
 
-const form = document.getElementById("feedbackForm");
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.querySelector("form");
 
-form.addEventListener("submit", function(event) {
-    event.preventDefault();
+    if (!form) return;
 
-    const name = document.getElementById("name").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const feedback = document.getElementById("feedback").value.trim();
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
 
-    const message = document.getElementById("message");
-    const result = document.getElementById("result");
+        const name = form.querySelector(
+            'input[type="text"]'
+        );
+        const email = form.querySelector(
+            'input[type="email"]'
+        );
+        const feedback = form.querySelector("textarea");
 
-    message.textContent = "";
-    result.textContent = "";
+        if (!name?.value.trim() ||
+            !email?.value.trim() ||
+            !feedback?.value.trim()) {
+            alert("Please fill in all fields.");
+            return;
+        }
 
-    if (!name || !email || !feedback) {
-        message.textContent = "Please complete all fields.";
-        return;
-    }
+        alert("Thank you! Your feedback has been submitted successfully.");
 
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!emailPattern.test(email)) {
-        message.textContent = "Please enter a valid email.";
-        return;
-    }
-
-    if (feedback.length < 10 || feedback.length > 500) {
-        message.textContent =
-          "Feedback must be between 10 and 500 characters.";
-        return;
-    }
-
-    message.textContent = "Feedback submitted successfully!";
-
-    const heading = document.createElement("h3");
-    heading.textContent = "Submitted Feedback";
-
-    const output = document.createElement("p");
-    output.textContent = feedback;
-
-    result.append(heading, output);
-
-    form.reset();
+        form.reset();
+    });
 });
